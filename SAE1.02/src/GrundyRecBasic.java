@@ -153,8 +153,6 @@ class GrundyRecBasic {
     }
 
 
-
-
     /**
      * Tests of the method playToWin()
      */
