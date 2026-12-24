@@ -148,8 +148,14 @@ class GrundyRecBasic {
         return ret;
     }
 
-    void testConfigWinsEfficiency(){
-        
+    void theGame(){
+        int n ;
+        ArrayList jeu = new ArrayList<Integer>();
+        while (!fini) {
+            
+            
+        }
+
     }
 
 
