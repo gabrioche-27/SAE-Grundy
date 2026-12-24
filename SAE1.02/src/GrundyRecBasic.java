@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -19,6 +20,7 @@ class GrundyRecBasic {
         testPlayToWin();
 		testFirstSplit();
 		testNext();
+        theGame();
     }
 	
     /**
@@ -148,14 +150,64 @@ class GrundyRecBasic {
         return ret;
     }
 
+    /**
+     * Permet de jouer une partie avec la machine.
+     * 
+    */
     void theGame(){
-        int n ;
-        ArrayList jeu = new ArrayList<Integer>();
+        ArrayList<Integer> jeu = new ArrayList<>(); // liste des tas d'allumettes
+        int n  = SimpleInput.getInt("Nombre d'allumettes au départ? ");
+        jeu.add(n);
+        boolean fini = false; // savoir si un joueur a gagné
+        boolean tourJoueur = true; // savoir qui doit jouer (true = humain et false = machine)
         while (!fini) {
+            System.out.println(jeu);
             
+            int indice;
+            int taille1;
+            do{
+                indice = SimpleInput.getInt("Entrez le numéro du tas (1 à " + jeu.size() + ") : ")-1;
+            }while (0>indice || indice>jeu.size()-1 || jeu.get(indice)<=2); // vérifie que l'indice est valide et que le ytas est séparable
+
+            do{
+                taille1 = SimpleInput.getInt("Entrez le nombre d'allumettes à retirer de ce tas : ");
+            }while (0>=taille1 || taille1>=jeu.get(indice) || taille1*2 == jeu.get(indice)); // vérifie que le nombre d'allumettes est valide et que le coup est légal
             
+            // effectue la séparation du paquet
+            int taille2 = jeu.get(indice) - taille1; 
+            jeu.set(indice,taille2); // enleve les allumettes du premier paquet
+            jeu.add(taille1); // les rajoute à la fin dans un nouveau paquet
+
+            //Si il ne reste que des paquets de 2 ou moins, le jeu s'arrete
+            fini = true;
+            for (int i = 0; i<jeu.size(); i ++){
+                if (jeu.get(i)>2){
+                    fini = false;
+                }
+            }
+            tourJoueur = !tourJoueur; // change de joueur
+        }
+        if (tourJoueur){
+            System.out.println("Vous avez gagné !");
+        }
+        else{
+            System.out.println("La machine a encore gagné...");
         }
 
+    }
+
+    /**
+     * afficher un arrayList proprement
+     * @param tab tableau a afficher
+     */
+    void displayTab(ArrayList<Integer> tab){
+        System.out.println('{');
+        for (int i = 0; i< tab.size()-1; i++){
+            System.out.println(tab.get(i));
+            System.out.println(", ");
+        }
+        System.out.println(tab.get(tab.size()-1));
+        System.out.println('}');
     }
 
 
