@@ -159,33 +159,41 @@ class GrundyRecBasic {
         int n  = SimpleInput.getInt("Nombre d'allumettes au départ? ");
         jeu.add(n);
         boolean fini = false; // savoir si un joueur a gagné
-        boolean tourJoueur = true; // savoir qui doit jouer (true = humain et false = machine)
+        boolean tourJoueur = true; // savoir qui joue (true = humain et false = machine)
         while (!fini) {
             System.out.println(jeu);
             
             int indice;
-            int taille1;
-            do{
-                indice = SimpleInput.getInt("Entrez le numéro du tas (1 à " + jeu.size() + ") : ")-1;
-            }while (0>indice || indice>jeu.size()-1 || jeu.get(indice)<=2); // vérifie que l'indice est valide et que le ytas est séparable
+            int tailleSep;
+            if (tourJoueur){
+                do{
+                    indice = SimpleInput.getInt("Entrez le numéro du tas (1 à " + jeu.size() + ") : ")-1;
+                }while (0>indice || indice>jeu.size()-1 || jeu.get(indice)<=2); // vérifie que l'indice est valide et que le tas est séparable
 
-            do{
-                taille1 = SimpleInput.getInt("Entrez le nombre d'allumettes à retirer de ce tas : ");
-            }while (0>=taille1 || taille1>=jeu.get(indice) || taille1*2 == jeu.get(indice)); // vérifie que le nombre d'allumettes est valide et que le coup est légal
-            
-            // effectue la séparation du paquet
-            int taille2 = jeu.get(indice) - taille1; 
-            jeu.set(indice,taille2); // enleve les allumettes du premier paquet
-            jeu.add(taille1); // les rajoute à la fin dans un nouveau paquet
-
-            //Si il ne reste que des paquets de 2 ou moins, le jeu s'arrete
-            fini = true;
-            for (int i = 0; i<jeu.size(); i ++){
-                if (jeu.get(i)>2){
-                    fini = false;
+                do{
+                    tailleSep = SimpleInput.getInt("Entrez le nombre d'allumettes à retirer de ce tas : ");
+                }while (0>=tailleSep || tailleSep>=jeu.get(indice) || tailleSep*2 == jeu.get(indice)); // vérifie que le nombre d'allumettes est valide et que le coup est légal
+                // effectue la séparation du paquet
+                removing(jeu, indice, tailleSep);
+            }
+            else{
+                boolean res = playToWin(jeu);
+                if (!res){
+                    indice = (int) (Math.random() * jeu.size()-1);
+                    int tas = jeu.get(indice);
+                    tailleSep = (int) (Math.random() * tas -1);
+                    removing(jeu,indice, tailleSep);
                 }
             }
-            tourJoueur = !tourJoueur; // change de joueur
+            
+
+            //Si il ne reste que des paquets de 2 ou moins, le jeu s'arrete
+            if (!isPossible(jeu)){
+                fini = true;
+            }
+            else{
+                tourJoueur = !tourJoueur; // change de joueur
+            }
         }
         if (tourJoueur){
             System.out.println("Vous avez gagné !");
