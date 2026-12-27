@@ -156,7 +156,10 @@ class GrundyRecBasic {
     */
     void theGame(){
         ArrayList<Integer> jeu = new ArrayList<>(); // liste des tas d'allumettes
-        int n  = SimpleInput.getInt("Nombre d'allumettes au départ? ");
+        int n;
+        do{
+            n = SimpleInput.getInt("Nombre d'allumettes au départ? "); // commencer dans une position avec au moins un coup possible
+        }while (n<3);
         jeu.add(n);
         boolean fini = false; // savoir si un joueur a gagné
         boolean tourJoueur = true; // savoir qui joue (true = humain et false = machine)
@@ -179,13 +182,19 @@ class GrundyRecBasic {
             else{
                 boolean res = playToWin(jeu);
                 if (!res){
-                    indice = (int) (Math.random() * jeu.size()-1);
+                    do{
+                        indice = (int) (Math.random() * jeu.size());
+                    }while (jeu.get(indice)<=2);
+
                     int tas = jeu.get(indice);
-                    tailleSep = (int) (Math.random() * tas -1);
+
+                    do{
+                        tailleSep = (int) (Math.random() * (tas-1)+1);
+                    }while (tailleSep*2 == jeu.get(indice)); // vérifie que le coup est légal
+
                     removing(jeu,indice, tailleSep);
                 }
             }
-            
 
             //Si il ne reste que des paquets de 2 ou moins, le jeu s'arrete
             if (!isPossible(jeu)){
@@ -195,27 +204,13 @@ class GrundyRecBasic {
                 tourJoueur = !tourJoueur; // change de joueur
             }
         }
+        System.out.println(jeu);
         if (tourJoueur){
             System.out.println("Vous avez gagné !");
         }
         else{
             System.out.println("La machine a encore gagné...");
         }
-
-    }
-
-    /**
-     * afficher un arrayList proprement
-     * @param tab tableau a afficher
-     */
-    void displayTab(ArrayList<Integer> tab){
-        System.out.println('{');
-        for (int i = 0; i< tab.size()-1; i++){
-            System.out.println(tab.get(i));
-            System.out.println(", ");
-        }
-        System.out.println(tab.get(tab.size()-1));
-        System.out.println('}');
     }
 
 
