@@ -2,7 +2,6 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-
 /**
  * This is Grundy's Game with AI for the Machine.
  * This program contains only the methods required to test playToWin.
@@ -12,6 +11,9 @@ import java.util.Collections;
  */
 
 class GrundyRecBasic {
+
+    // compteur du nombre de tours de boucle du programme
+    long cpt = 0;
 
     /**
      * Main method of the program
@@ -104,7 +106,8 @@ class GrundyRecBasic {
                 int ligne = firstSplit(jeu, essai);
 				
                 while ( (ligne != -1) && ret) {
-				
+                    //ajoute un tour au compteur. L'incrementation se fait ici car c'est la boucle la plus imbriquée
+                    cpt ++;
 					// mise en oeuvre de la règle numéro1
 					// Une situation (ou position) est dite perdante si et seulement si TOUTES ses décompositions possibles
 					// (c-à-d TOUTES les actions qui consistent à décomposer un tas en 2 tas inégaux) sont TOUTES gagnantes 
@@ -565,6 +568,29 @@ class GrundyRecBasic {
             System.out.println("OK\n");
         } else {
             System.err.println("ERREUR\n");
+        }
+    }
+
+    /**
+     * Measures the efficiency of configWins for n = 3 to 20.
+     * Prints one line per n: n, cpt and time in milliseconds.
+     */
+    void testConfigWinsEfficiency() {
+        System.out.println();
+        System.out.println("*** testConfigWinsEfficiency() ***");
+        System.out.println("n : cpt decompositions, temps en ms");
+
+        for (int n = 3; n <= 20; n++) {
+            cpt = 0; // remise à zéro du compteur pour ce n
+            ArrayList<Integer> jeu = new ArrayList<Integer>();
+            jeu.add(n); // plateau de départ : un seul tas de n allumettes
+
+            long debut = System.nanoTime(); // départ du chrono
+            configWins(jeu); // seul l'appel à configWins est mesuré
+            long dureeNs = System.nanoTime() - debut; // fin du chrono
+            double tempsMs = dureeNs / 1000000.0; // nanosecondes en millisecondes
+
+            System.out.println(n + " : " + cpt + " décompositions, " + tempsMs + " ms");
         }
     }
 
