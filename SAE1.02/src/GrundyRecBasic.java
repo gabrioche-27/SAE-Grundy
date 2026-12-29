@@ -22,7 +22,8 @@ class GrundyRecBasic {
         testPlayToWin();
 		testFirstSplit();
 		testNext();
-        theGame();
+        // theGame();
+        testConfigWinsEfficiency();
     }
 	
     /**
@@ -580,7 +581,7 @@ class GrundyRecBasic {
         System.out.println("*** testConfigWinsEfficiency() ***");
         System.out.println("n : cpt decompositions, temps en ms");
 
-        for (int n = 3; n <= 20; n++) {
+        for (int n = 3; n <= 25; n++) {
             cpt = 0; // remise à zéro du compteur pour ce n
             ArrayList<Integer> jeu = new ArrayList<Integer>();
             jeu.add(n); // plateau de départ : un seul tas de n allumettes
